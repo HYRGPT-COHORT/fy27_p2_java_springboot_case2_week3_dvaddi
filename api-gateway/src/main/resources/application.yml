@@ -1,0 +1,40 @@
+eureka:
+  client:
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+            allowedHeaders: "*"
+            allowCredentials: true
+      server:
+        webmvc:
+          routes:
+            - id: issue-service
+              uri: lb://issue-service
+              predicates:
+                - Path=/issues/**
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/users/**
+            - id: project-service
+              uri: lb://project-service
+              predicates:
+                - Path=/projects/**
+            - id: OrderService
+              uri: lb://OrderService
+              predicates:
+                - Path=/orders/**
